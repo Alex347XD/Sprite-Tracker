@@ -26,7 +26,7 @@ const SPRITE_LIST_UPDATED_KEY = 'fn_sprite_list_updated';
 const SPRITE_LIST_API_KEY_KEY = 'fn_sprite_list_api_key';
 let spriteListInitialized = false;
 
-const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted'];
+const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'OutOfTime', 'Infinite'];
 const RARITY_ORDER = ['Rare', 'Epic', 'Legendary', 'Mythic'];
 const STATUS_FILTERS = ['all', 'owned', 'missing'];
 const SORT_METHODS = ['theme', 'sprite', 'name', 'rarity'];
@@ -62,7 +62,7 @@ const state = {
     naturalBadges: [],
     wonBadges: [],
     viewMode: false,
-    filters: { search: '', themes: [], season: 'Treasure Hunters', status: 'all' },
+    filters: { search: '', themes: [], season: 'Infinite Season 1', status: 'all' },
     settings: {
         hideMastered: false,
         sortOrder: 'theme',
@@ -168,7 +168,7 @@ function load() {
     state.wonBadges = uniqueValidIds(readStoredArray(WON_BADGES_KEY), validIds);
     state.filters.search = localStorage.getItem(KEYS.search) || '';
     state.filters.themes = readStoredArray(KEYS.themes);
-    state.filters.season = localStorage.getItem(KEYS.season) || 'Treasure Hunters';
+    state.filters.season = localStorage.getItem(KEYS.season) || 'Infinite Season 1';
 
     let savedStatus = localStorage.getItem(KEYS.status) || 'all';
     if (savedStatus === 'obtained') savedStatus = 'owned';
@@ -415,14 +415,14 @@ async function fetchSpriteChecklistSprites(url) {
     const themeMap = {
         Basic: 'Basic', Gold: 'Gold', Candy: 'Candy', Galaxy: 'Galaxy', Gem: 'Gem',
         Holofoil: 'Holofoil', Quack: 'Quack', CheatMaster: 'Cheat', LootHacker: 'Hacker',
-        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted',
+        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted', Infinite: 'Infinite', OutOfTime: 'OutOfTime',
         Cube: 'Cube', Rift: 'Rift',
     };
     const idSuffixMap = {
         Basic: 'basic', Gold: 'gold', Candy: 'candy', Galaxy: 'galaxy', Gem: 'gem',
         Holofoil: 'holofoil', Cube: 'rift', Rift: 'rift', Quack: 'quack', Secret: 'secret',
         Cheat: 'cheat', Hacker: 'hacker', Bounty: 'bounty', Reaper: 'reaper',
-        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed', Unvaulted: 'basic',
+        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed', Unvaulted: 'basic', Infinite: 'infinite', OutOfTime: 'outoftime',
     };
     const idMap = {
         halfpeeld: 'halfpeel',
@@ -773,7 +773,7 @@ function getSeasons(sprites = baseSprites) {
 function populateSeasonFilter() {
     if (!dom.seasonFilter) return;
     const seasons = getSeasons();
-    const preferred = ['Runners', 'Override', 'Treasure Hunters'];
+    const preferred = ['Infinite Season 1', 'Treasure Hunters', 'Override', 'Runners'];
     const ordered = [...preferred.filter(s => seasons.includes(s)), ...seasons.filter(s => !preferred.includes(s))];
     const current = state.filters.season;
     dom.seasonFilter.replaceChildren(
@@ -996,6 +996,21 @@ function getFamilyOrderMap() {
     // Keep Snail right after Mini Miku
     if (map.has('minimiku') && map.has('snail')) {
         map.set('snail', map.get('minimiku') + 1);
+    }
+    const inf1Order = {
+        fin: 0,
+        nox: 1,
+        specks: 2,
+        stitchup: 3,
+        fixem: 4,
+        burdie: 5,
+        maddival: 6,
+        durrry: 7,
+        cammo: 8,
+        dirk: 9,
+    };
+    for (const [family, idx] of Object.entries(inf1Order)) {
+        map.set(family, idx);
     }
     return map;
 }
