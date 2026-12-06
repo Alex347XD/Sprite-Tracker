@@ -26,7 +26,7 @@ const SPRITE_LIST_UPDATED_KEY = 'fn_sprite_list_updated';
 const SPRITE_LIST_API_KEY_KEY = 'fn_sprite_list_api_key';
 let spriteListInitialized = false;
 
-const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed'];
+const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted'];
 const RARITY_ORDER = ['Rare', 'Epic', 'Legendary', 'Mythic'];
 const STATUS_FILTERS = ['all', 'owned', 'missing'];
 const SORT_METHODS = ['theme', 'sprite', 'name', 'rarity'];
@@ -356,7 +356,7 @@ async function fetchSpriteChecklistSprites(url) {
             if (directText.includes('hs=[')) bundle = directText;
         }
     }
-    if (!bundle.includes('hs=[')) throw new Error('Sprite data not found');
+    // No hardcoded variable-name check; dynamic discovery below handles renames.
 
     // Dynamically resolve theme-list variables in the bundle so updates that
     // rename them don't break parsing.
@@ -382,11 +382,13 @@ async function fetchSpriteChecklistSprites(url) {
         c7s3: 'Runners',
         c7s4: 'Override',
         th: 'Treasure Hunters',
+        inf1: 'Infinite Season 1',
     };
     const seasonIdToPrefix = {
         c7s3: '',
         c7s4: 's4',
         th: 'th',
+        inf1: 'inf1',
     };
 
     const spriteVarMatches = [...bundle.matchAll(/sprites:([a-zA-Z_$][\w$]*)/g)];
@@ -400,19 +402,27 @@ async function fetchSpriteChecklistSprites(url) {
         const sidMatch = obj.match(/seasonId:"([^"]+)"/);
         if (sidMatch) varToSeasonId[varName] = sidMatch[1];
     }
+    // Map source arrays used in `X=Y.map(...)` to the season of X
+    for (const m of bundle.matchAll(/([a-zA-Z_$][\w$]*)=([a-zA-Z_$][\w$]*)\.map\(/g)) {
+        const assigned = m[1];
+        const sourceVar = m[2];
+        if (varToSeasonId[assigned] && !varToSeasonId[sourceVar]) {
+            varToSeasonId[sourceVar] = varToSeasonId[assigned];
+        }
+    }
     const arrayVars = [...new Set([...bundle.matchAll(/\b([a-zA-Z_$][\w$]*)=\[{id:"/g)].map(m => m[1]))];
 
     const themeMap = {
         Basic: 'Basic', Gold: 'Gold', Candy: 'Candy', Galaxy: 'Galaxy', Gem: 'Gem',
         Holofoil: 'Holofoil', Quack: 'Quack', CheatMaster: 'Cheat', LootHacker: 'Hacker',
-        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret',
+        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted',
         Cube: 'Cube', Rift: 'Rift',
     };
     const idSuffixMap = {
         Basic: 'basic', Gold: 'gold', Candy: 'candy', Galaxy: 'galaxy', Gem: 'gem',
         Holofoil: 'holofoil', Cube: 'rift', Rift: 'rift', Quack: 'quack', Secret: 'secret',
         Cheat: 'cheat', Hacker: 'hacker', Bounty: 'bounty', Reaper: 'reaper',
-        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed',
+        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed', Unvaulted: 'basic',
     };
     const idMap = {
         halfpeeld: 'halfpeel',
