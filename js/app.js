@@ -945,9 +945,13 @@ function updateProgress() {
     dom.masteryRatio.textContent = `${mastered} / ${total}`;
     dom.masteryFill.style.width = total > 0 ? `${(mastered / total) * 100}%` : '0%';
 
-    const badgeSprites = baseSprites.filter(s => supportsBadges(s.season));
+    const seasonSprites = state.filters.season === 'all'
+        ? baseSprites
+        : baseSprites.filter(s => s.season === state.filters.season);
+    const badgeSprites = seasonSprites.filter(s => supportsBadges(s.season));
     const badgeTotal = badgeSprites.length * 2;
-    const badgeCount = state.naturalBadges.length + state.wonBadges.length;
+    const badgeIds = new Set(badgeSprites.map(s => s.id));
+    const badgeCount = state.naturalBadges.filter(id => badgeIds.has(id)).length + state.wonBadges.filter(id => badgeIds.has(id)).length;
     if (dom.badgeRatio) dom.badgeRatio.textContent = `${badgeCount} / ${badgeTotal}`;
     if (dom.badgeFill) dom.badgeFill.style.width = badgeTotal > 0 ? `${(badgeCount / badgeTotal) * 100}%` : '0%';
 }
