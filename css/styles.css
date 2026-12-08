@@ -952,6 +952,8 @@ a { color: var(--mastered); }
 .theme-Tricktreat { --theme-color: #e8740c; }
 .theme-Fortune { --theme-color: #b91c1c; }
 .theme-Cursed { --theme-color: #77574D; }
+.theme-Infinite { --theme-color: #7dd3fc; }
+.theme-Event { --theme-color: #a855f7; }
 
 /* ===================================================
    Low Fidelity Mode

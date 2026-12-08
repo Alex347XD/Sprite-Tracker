@@ -26,7 +26,7 @@ const SPRITE_LIST_UPDATED_KEY = 'fn_sprite_list_updated';
 const SPRITE_LIST_API_KEY_KEY = 'fn_sprite_list_api_key';
 let spriteListInitialized = false;
 
-const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'OutOfTime', 'Infinite'];
+const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'Event', 'Infinite'];
 const RARITY_ORDER = ['Rare', 'Epic', 'Legendary', 'Mythic'];
 const STATUS_FILTERS = ['all', 'owned', 'missing'];
 const SORT_METHODS = ['theme', 'sprite', 'name', 'rarity'];
@@ -415,14 +415,14 @@ async function fetchSpriteChecklistSprites(url) {
     const themeMap = {
         Basic: 'Basic', Gold: 'Gold', Candy: 'Candy', Galaxy: 'Galaxy', Gem: 'Gem',
         Holofoil: 'Holofoil', Quack: 'Quack', CheatMaster: 'Cheat', LootHacker: 'Hacker',
-        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted', Infinite: 'Infinite', OutOfTime: 'OutOfTime',
+        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted', Infinite: 'Infinite', OutOfTime: 'Event',
         Cube: 'Cube', Rift: 'Rift',
     };
     const idSuffixMap = {
         Basic: 'basic', Gold: 'gold', Candy: 'candy', Galaxy: 'galaxy', Gem: 'gem',
         Holofoil: 'holofoil', Cube: 'rift', Rift: 'rift', Quack: 'quack', Secret: 'secret',
         Cheat: 'cheat', Hacker: 'hacker', Bounty: 'bounty', Reaper: 'reaper',
-        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed', Unvaulted: 'basic', Infinite: 'infinite', OutOfTime: 'outoftime',
+        Tricktreat: 'treat', Fortune: 'fortune', Cursed: 'cursed', Unvaulted: 'basic', Infinite: 'infinite', Event: 'event', OutOfTime: 'event',
     };
     const idMap = {
         halfpeeld: 'halfpeel',
