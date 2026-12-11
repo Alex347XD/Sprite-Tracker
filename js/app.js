@@ -26,7 +26,7 @@ const SPRITE_LIST_UPDATED_KEY = 'fn_sprite_list_updated';
 const SPRITE_LIST_API_KEY_KEY = 'fn_sprite_list_api_key';
 let spriteListInitialized = false;
 
-const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'Event', 'Infinite'];
+const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'Infinite'];
 const RARITY_ORDER = ['Rare', 'Epic', 'Legendary', 'Mythic'];
 const STATUS_FILTERS = ['all', 'owned', 'missing'];
 const SORT_METHODS = ['theme', 'sprite', 'name', 'rarity'];
@@ -255,6 +255,7 @@ function normalizeSpriteList(data) {
             codeLocked: typeof item.codeLocked === 'boolean' ? item.codeLocked : undefined,
             cheatCodeExempt: item.cheatCodeExempt === true,
             secret: item.secret === true,
+            event: item.event === true,
             image: typeof item.image === 'string' && item.image.trim() ? item.image.trim() : undefined,
         });
     }
@@ -415,7 +416,7 @@ async function fetchSpriteChecklistSprites(url) {
     const themeMap = {
         Basic: 'Basic', Gold: 'Gold', Candy: 'Candy', Galaxy: 'Galaxy', Gem: 'Gem',
         Holofoil: 'Holofoil', Quack: 'Quack', CheatMaster: 'Cheat', LootHacker: 'Hacker',
-        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted', Infinite: 'Infinite', OutOfTime: 'Event',
+        BountyHunter: 'Bounty', TrickOrTreat: 'Tricktreat', Fortune: 'Fortune', Cursed: 'Cursed', Secret: 'Secret', Unvaulted: 'Unvaulted', Infinite: 'Infinite', OutOfTime: 'Basic',
         Cube: 'Cube', Rift: 'Rift',
     };
     const idSuffixMap = {
@@ -478,7 +479,7 @@ async function fetchSpriteChecklistSprites(url) {
             for (const theme of themes) {
                 if (!releasedSet.has(theme)) continue;
                 const mappedTheme = themeMap[theme] || theme;
-                const idSuffix = idSuffixMap[mappedTheme] || mappedTheme.toLowerCase();
+                const idSuffix = idSuffixMap[theme] || idSuffixMap[mappedTheme] || mappedTheme.toLowerCase();
                 const mappedId = idMap[entry.id] || entry.id;
                 sprites.push({
                     id: `${mappedId}_${idSuffix}`,
@@ -489,6 +490,7 @@ async function fetchSpriteChecklistSprites(url) {
                     season: season,
                     code: false,
                     cheatCodeExempt: false,
+                    event: theme === 'OutOfTime',
                     image: `https://spritechecklist.org/sprites/${prefix ? prefix + '_' : ''}${entry.id}_${theme.toLowerCase()}.webp`,
                 });
             }
@@ -1165,6 +1167,7 @@ function renderGrid() {
 
         const classes = ['card', `rarity-${sprite.rarity}`, `theme-${sprite.theme}`];
         if (sprite.secret) classes.push('secret');
+        if (sprite.event) classes.push('event');
         if (obtained) classes.push('obtained');
         if (mastered) classes.push('mastered');
         card.className = classes.join(' ');
@@ -1236,7 +1239,7 @@ function buildCardHTML(sprite, obtained, mastered) {
     const imgPath = sprite.image || `sprites/${encodeURIComponent(sprite.id)}.png`;
     const safeName = escapeHTML(sprite.name);
     const safeTagText = escapeHTML(tagText);
-    const displayTheme = sprite.secret ? 'Secret' : sprite.theme;
+    const displayTheme = sprite.secret ? 'Secret' : sprite.event ? 'Event' : sprite.theme;
     const themeLabel = escapeHTML(`${getUiThemeLabel(displayTheme)} Sprite`.toUpperCase());
 
     let badge = '';
@@ -1531,7 +1534,7 @@ function drawMiniCard(ctx, sprite, x, y, width, height, cardState, imageMap) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const displayTheme = sprite.secret ? 'Secret' : theme;
-    const exportThemeLabel = sprite.secret ? 'Secret' : theme;
+    const exportThemeLabel = sprite.secret ? 'Secret' : sprite.event ? 'Event' : theme;
     ctx.fillText(`${getUiThemeLabel(exportThemeLabel)} Sprite`.toUpperCase(), x + width / 2, y + themeLabelH / 2 + 0.5);
 
     // Card background gradient, based purely on rarity (matches on-screen .card-display background)
