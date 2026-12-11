@@ -3396,6 +3396,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_halfpeeld_cursed.webp"
     },
     {
+        "id": "halfpeel_gold",
+        "name": "Halfpeel'd",
+        "theme": "Gold",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_halfpeeld_gold.webp"
+    },
+    {
         "id": "repete_basic",
         "name": "Re-Pete",
         "theme": "Basic",
@@ -3430,6 +3442,18 @@ let baseSprites = [
         "cheatCodeExempt": false,
         "secret": false,
         "image": "https://spritechecklist.org/sprites/th_repete_cursed.webp"
+    },
+    {
+        "id": "repete_gold",
+        "name": "Re-Pete",
+        "theme": "Gold",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_repete_gold.webp"
     },
     {
         "id": "barryofish_basic",
@@ -3468,6 +3492,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_barryofish_cursed.webp"
     },
     {
+        "id": "barryofish_gold",
+        "name": "Barry O'Fish",
+        "theme": "Gold",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_barryofish_gold.webp"
+    },
+    {
         "id": "wayfinder_basic",
         "name": "Wayfinder",
         "theme": "Basic",
@@ -3502,6 +3538,18 @@ let baseSprites = [
         "cheatCodeExempt": false,
         "secret": false,
         "image": "https://spritechecklist.org/sprites/th_wayfinder_cursed.webp"
+    },
+    {
+        "id": "wayfinder_gold",
+        "name": "Wayfinder",
+        "theme": "Gold",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_wayfinder_gold.webp"
     },
     {
         "id": "chester_basic",
@@ -3540,6 +3588,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_chester_cursed.webp"
     },
     {
+        "id": "chester_gold",
+        "name": "Chester",
+        "theme": "Gold",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_chester_gold.webp"
+    },
+    {
         "id": "kelper_basic",
         "name": "Kelper",
         "theme": "Basic",
@@ -3574,6 +3634,18 @@ let baseSprites = [
         "cheatCodeExempt": false,
         "secret": false,
         "image": "https://spritechecklist.org/sprites/th_kelper_cursed.webp"
+    },
+    {
+        "id": "kelper_gold",
+        "name": "Kelper",
+        "theme": "Gold",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_kelper_gold.webp"
     },
     {
         "id": "exmarks_basic",
@@ -3612,6 +3684,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_exmarks_cursed.webp"
     },
     {
+        "id": "exmarks_gold",
+        "name": "Exmarks",
+        "theme": "Gold",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_exmarks_gold.webp"
+    },
+    {
         "id": "squibbly_basic",
         "name": "Lil' Squibbly",
         "theme": "Basic",
@@ -3646,6 +3730,18 @@ let baseSprites = [
         "cheatCodeExempt": false,
         "secret": false,
         "image": "https://spritechecklist.org/sprites/th_lilsquibbly_cursed.webp"
+    },
+    {
+        "id": "squibbly_gold",
+        "name": "Lil' Squibbly",
+        "theme": "Gold",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_lilsquibbly_gold.webp"
     },
     {
         "id": "squiplash_basic",
@@ -3684,6 +3780,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_squiplash_cursed.webp"
     },
     {
+        "id": "squiplash_gold",
+        "name": "Squiplash",
+        "theme": "Gold",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_squiplash_gold.webp"
+    },
+    {
         "id": "flacko_basic",
         "name": "Lil' Flacko",
         "theme": "Basic",
@@ -3720,6 +3828,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_lilflacko_cursed.webp"
     },
     {
+        "id": "flacko_gold",
+        "name": "Lil' Flacko",
+        "theme": "Gold",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_lilflacko_gold.webp"
+    },
+    {
         "id": "uzi_basic",
         "name": "Lil' Uzi Vert Jr.",
         "theme": "Basic",
@@ -3754,6 +3874,66 @@ let baseSprites = [
         "cheatCodeExempt": false,
         "secret": false,
         "image": "https://spritechecklist.org/sprites/th_liluzivertjr_cursed.webp"
+    },
+    {
+        "id": "uzi_gold",
+        "name": "Lil' Uzi Vert Jr.",
+        "theme": "Gold",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_liluzivertjr_gold.webp"
+    },
+    {
+        "id": "siroscarthesecond_basic",
+        "name": "Sir Oscar the Second",
+        "theme": "Basic",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_basic.webp"
+    },
+    {
+        "id": "siroscarthesecond_fortune",
+        "name": "Sir Oscar the Second",
+        "theme": "Fortune",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_fortune.webp"
+    },
+    {
+        "id": "siroscarthesecond_cursed",
+        "name": "Sir Oscar the Second",
+        "theme": "Cursed",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_cursed.webp"
+    },
+    {
+        "id": "siroscarthesecond_gold",
+        "name": "Sir Oscar the Second",
+        "theme": "Gold",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_gold.webp"
     },
     {
         "id": "snail_basic",
@@ -3804,6 +3984,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_plundarrgh_cursed.webp"
     },
     {
+        "id": "plundarrgh_gold",
+        "name": "Plundarrgh",
+        "theme": "Gold",
+        "rarity": "Mythic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_plundarrgh_gold.webp"
+    },
+    {
         "id": "minimiku_basic",
         "name": "Mini Miku",
         "theme": "Basic",
@@ -3840,6 +4032,18 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_minimiku_cursed.webp"
     },
     {
+        "id": "minimiku_gold",
+        "name": "Mini Miku",
+        "theme": "Gold",
+        "rarity": "Mythic",
+        "unreleased": false,
+        "season": "Treasure Hunters",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/th_minimiku_gold.webp"
+    },
+    {
         "id": "sweetdreams_basic",
         "name": "Sweet Dreams",
         "theme": "Basic",
@@ -3864,190 +4068,255 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/th_zee_basic.webp"
     },
     {
-        "id": "halfpeel_gold",
-        "name": "Halfpeel'd",
-        "theme": "Gold",
-        "rarity": "Rare",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_halfpeel_gold.webp"
-    },
-    {
-        "id": "repete_gold",
-        "name": "Re-Pete",
-        "theme": "Gold",
-        "rarity": "Rare",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_repete_gold.webp"
-    },
-    {
-        "id": "barryofish_gold",
-        "name": "Barry O'Fish",
-        "theme": "Gold",
-        "rarity": "Rare",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_barryofish_gold.webp"
-    },
-    {
-        "id": "wayfinder_gold",
-        "name": "Wayfinder",
-        "theme": "Gold",
-        "rarity": "Rare",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_wayfinder_gold.webp"
-    },
-    {
-        "id": "chester_gold",
-        "name": "Chester",
-        "theme": "Gold",
-        "rarity": "Epic",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_chester_gold.webp"
-    },
-    {
-        "id": "kelper_gold",
-        "name": "Kelper",
-        "theme": "Gold",
-        "rarity": "Epic",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_kelper_gold.webp"
-    },
-    {
-        "id": "exmarks_gold",
-        "name": "Exmarks",
-        "theme": "Gold",
-        "rarity": "Epic",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_exmarks_gold.webp"
-    },
-    {
-        "id": "squibbly_gold",
-        "name": "Lil' Squibbly",
-        "theme": "Gold",
-        "rarity": "Epic",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_squibbly_gold.webp"
-    },
-    {
-        "id": "lilflacko_gold",
-        "name": "Lil' Flacko",
-        "theme": "Gold",
-        "rarity": "Legendary",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_lilflacko_gold.webp"
-    },
-    {
-        "id": "liluzivertjr_gold",
-        "name": "Lil' Uzi Vert Jr.",
-        "theme": "Gold",
-        "rarity": "Legendary",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_liluzivertjr_gold.webp"
-    },
-    {
-        "id": "plundarrgh_gold",
-        "name": "Plundarrgh",
-        "theme": "Gold",
+        "id": "fin_basic",
+        "name": "Fin",
+        "theme": "Basic",
         "rarity": "Mythic",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_plundarrgh_gold.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fin_basic.webp"
     },
     {
-        "id": "minimiku_gold",
-        "name": "Mini Miku",
-        "theme": "Gold",
+        "id": "fin_infinite",
+        "name": "Fin",
+        "theme": "Infinite",
         "rarity": "Mythic",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_minimiku_gold.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fin_infinite.webp"
     },
     {
-        "id": "squiplash_gold",
-        "name": "Squiplash",
-        "theme": "Gold",
-        "rarity": "Epic",
-        "unreleased": false,
-        "season": "Treasure Hunters",
-        "code": false,
-        "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_squiplash_gold.webp"
-    },
-    {
-        "id": "siroscarthesecond_basic",
-        "name": "Sir Oscar the Second",
+        "id": "nox_basic",
+        "name": "Nox",
         "theme": "Basic",
         "rarity": "Legendary",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_basic.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_nox_basic.webp"
     },
     {
-        "id": "siroscarthesecond_fortune",
-        "name": "Sir Oscar the Second",
-        "theme": "Fortune",
+        "id": "nox_infinite",
+        "name": "Nox",
+        "theme": "Infinite",
         "rarity": "Legendary",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_fortune.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_nox_infinite.webp"
     },
     {
-        "id": "siroscarthesecond_cursed",
-        "name": "Sir Oscar the Second",
-        "theme": "Cursed",
+        "id": "nox_event",
+        "name": "Nox",
+        "theme": "Event",
         "rarity": "Legendary",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_cursed.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_nox_outoftime.webp"
     },
     {
-        "id": "siroscarthesecond_gold",
-        "name": "Sir Oscar the Second",
-        "theme": "Gold",
-        "rarity": "Legendary",
+        "id": "stitchup_basic",
+        "name": "Stitchup",
+        "theme": "Basic",
+        "rarity": "Rare",
         "unreleased": false,
-        "season": "Treasure Hunters",
+        "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "image": "https://spritechecklist.org/sprites/th_siroscarthesecond_gold.webp"
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_stitchup_basic.webp"
+    },
+    {
+        "id": "stitchup_infinite",
+        "name": "Stitchup",
+        "theme": "Infinite",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_stitchup_infinite.webp"
+    },
+    {
+        "id": "fixem_basic",
+        "name": "Fixem",
+        "theme": "Basic",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fixem_basic.webp"
+    },
+    {
+        "id": "fixem_infinite",
+        "name": "Fixem",
+        "theme": "Infinite",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fixem_infinite.webp"
+    },
+    {
+        "id": "dirk_basic",
+        "name": "Dirk",
+        "theme": "Basic",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_dirk_basic.webp"
+    },
+    {
+        "id": "dirk_infinite",
+        "name": "Dirk",
+        "theme": "Infinite",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_dirk_infinite.webp"
+    },
+    {
+        "id": "maddival_basic",
+        "name": "Maddival",
+        "theme": "Basic",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_maddival_basic.webp"
+    },
+    {
+        "id": "maddival_infinite",
+        "name": "Maddival",
+        "theme": "Infinite",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_maddival_infinite.webp"
+    },
+    {
+        "id": "specks_basic",
+        "name": "Specks",
+        "theme": "Basic",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_specks_basic.webp"
+    },
+    {
+        "id": "specks_infinite",
+        "name": "Specks",
+        "theme": "Infinite",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_specks_infinite.webp"
+    },
+    {
+        "id": "burdie_basic",
+        "name": "Burdie",
+        "theme": "Basic",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_burdie_basic.webp"
+    },
+    {
+        "id": "burdie_infinite",
+        "name": "Burdie",
+        "theme": "Infinite",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_burdie_infinite.webp"
+    },
+    {
+        "id": "durrry_basic",
+        "name": "Durrry",
+        "theme": "Basic",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_durrry_basic.webp"
+    },
+    {
+        "id": "durrry_infinite",
+        "name": "Durrry",
+        "theme": "Infinite",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_durrry_infinite.webp"
+    },
+    {
+        "id": "cammo_basic",
+        "name": "Cammo",
+        "theme": "Basic",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_cammo_basic.webp"
+    },
+    {
+        "id": "cammo_infinite",
+        "name": "Cammo",
+        "theme": "Infinite",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "image": "https://spritechecklist.org/sprites/inf1_cammo_infinite.webp"
     }
 ];

@@ -2158,6 +2158,7 @@ function bindEvents() {
         const toggle = e.target.closest('.card-badge-toggle');
         if (toggle) {
             e.stopPropagation();
+            e.stopImmediatePropagation();
             e.preventDefault();
             const id = toggle.dataset.id;
             if (toggle.dataset.badge === 'natural') toggleNaturalBadge(id);
