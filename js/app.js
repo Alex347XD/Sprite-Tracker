@@ -1391,7 +1391,7 @@ function buildCardHTML(sprite, obtained, mastered) {
     const imgPath = sprite.image || `sprites/${encodeURIComponent(sprite.id)}.png`;
     const safeName = escapeHTML(sprite.name);
     const safeTagText = escapeHTML(tagText);
-    const displayTheme = sprite.secret ? 'Secret' : sprite.event ? 'Event' : sprite.theme;
+    const displayTheme = sprite.event ? 'Event' : sprite.theme;
     const themeLabel = escapeHTML(`${getUiThemeLabel(displayTheme)} Sprite`.toUpperCase());
 
     let badge = '';
@@ -1551,6 +1551,7 @@ function getThemeLabelColor(theme) {
         Tricktreat: '#e8740c',
 		Fortune: '#b91c1c',
         Cursed: '#77574D',
+        Infinite: '#7dd3fc',
     };
     return map[theme] || map.Basic;
 }
@@ -1655,7 +1656,7 @@ function drawMiniCard(ctx, sprite, x, y, width, height, cardState, imageMap) {
 
     const [bgTop, bgBottom] = getRarityGradient(rarity);
     const [tagBg, tagTextColor] = getRarityTagColors(rarity);
-    const themeLabelColor = sprite.secret ? '#1a1a1a' : getThemeLabelColor(theme);
+    const themeLabelColor = getThemeLabelColor(theme);
 
     const themeLabelH = 12;
     const barHeight = 34;
@@ -1685,8 +1686,7 @@ function drawMiniCard(ctx, sprite, x, y, width, height, cardState, imageMap) {
     ctx.font = 'bold 8px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const displayTheme = sprite.secret ? 'Secret' : theme;
-    const exportThemeLabel = sprite.secret ? 'Secret' : sprite.event ? 'Event' : theme;
+    const exportThemeLabel = sprite.event ? 'Event' : theme;
     ctx.fillText(`${getUiThemeLabel(exportThemeLabel)} Sprite`.toUpperCase(), x + width / 2, y + themeLabelH / 2 + 0.5);
 
     // Card background gradient, based purely on rarity (matches on-screen .card-display background)
