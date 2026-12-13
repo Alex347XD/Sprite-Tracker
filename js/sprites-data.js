@@ -4461,7 +4461,7 @@ let baseSprites = [
     {
         "id": "nox_event",
         "name": "Nox",
-        "theme": "Basic",
+        "theme": "Event",
         "rarity": "Legendary",
         "unreleased": false,
         "season": "Infinite Season 1",

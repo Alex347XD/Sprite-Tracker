@@ -717,7 +717,8 @@ a { color: var(--mastered); }
     box-shadow: inset 0 0 0 3px #ffd700;
 }
 
-.card.event .card-display::before {
+.card.event .card-display::before,
+.card.theme-Event .card-display::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -963,6 +964,7 @@ a { color: var(--mastered); }
 .theme-Fortune { --theme-color: #b91c1c; }
 .theme-Cursed { --theme-color: #77574D; }
 .theme-Infinite { --theme-color: #7dd3fc; }
+.theme-Event,
 .card.event {
     --theme-color: #a855f7;
 }
