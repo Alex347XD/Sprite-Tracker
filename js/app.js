@@ -62,7 +62,7 @@ const state = {
     naturalBadges: [],
     wonBadges: [],
     viewMode: false,
-    filters: { search: '', themes: [], season: 'Infinite Season 1', status: 'all' },
+    filters: { search: '', themes: [], season: '', status: 'all' },
     settings: {
         hideMastered: false,
         sortOrder: 'theme',
@@ -168,7 +168,7 @@ function load() {
     state.wonBadges = uniqueValidIds(readStoredArray(WON_BADGES_KEY), validIds);
     state.filters.search = localStorage.getItem(KEYS.search) || '';
     state.filters.themes = readStoredArray(KEYS.themes);
-    state.filters.season = localStorage.getItem(KEYS.season) || 'Infinite Season 1';
+    state.filters.season = localStorage.getItem(KEYS.season) || '';
 
     let savedStatus = localStorage.getItem(KEYS.status) || 'all';
     if (savedStatus === 'obtained') savedStatus = 'owned';
@@ -320,6 +320,131 @@ function spriteChecklistVariantToTheme(variant) {
     return map[key] || key.charAt(0).toUpperCase() + key.slice(1);
 }
 
+function sliceBalanced(text, start, open, close) {
+    if (text[start] !== open) return null;
+    let depth = 0;
+    let quote = '';
+    for (let i = start; i < text.length; i++) {
+        const char = text[i];
+        if (quote) {
+            if (char === '\\') i++;
+            else if (char === quote) quote = '';
+            continue;
+        }
+        if (char === '"' || char === "'" || char === '`') {
+            quote = char;
+        } else if (char === open) {
+            depth++;
+        } else if (char === close) {
+            depth--;
+            if (depth === 0) return text.slice(start, i + 1);
+        }
+    }
+    return null;
+}
+
+function findAssignmentValueIndex(bundle, name) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = new RegExp('(?:^|[^\\w$.])' + escaped + '=').exec(bundle);
+    return match ? match.index + match[0].length : -1;
+}
+
+// Resolve helper spreads such as `...makeThemes("Gem")`. Upstream can rename
+// or add these at any time, so the function body is read from the bundle
+// instead of being hardcoded.
+function resolveSpreadFunction(bundle, name, argsText) {
+    const valueIndex = findAssignmentValueIndex(bundle, name);
+    if (valueIndex === -1 || bundle[valueIndex] !== '(') return null;
+    const params = sliceBalanced(bundle, valueIndex, '(', ')');
+    if (!params) return null;
+    let cursor = valueIndex + params.length;
+    while (/\s/.test(bundle[cursor] || '')) cursor++;
+    if (bundle.slice(cursor, cursor + 2) !== '=>') return null;
+    cursor += 2;
+    while (/\s/.test(bundle[cursor] || '')) cursor++;
+    if (bundle[cursor] !== '{') return null;
+    const body = sliceBalanced(bundle, cursor, '{', '}');
+    if (!body) return null;
+    try {
+        const helper = new Function('return (' + params + '=>' + body + ')')();
+        const args = new Function('return [' + argsText + ']')();
+        const value = helper(...args);
+        return value && typeof value === 'object' ? value : null;
+    } catch {
+        return null;
+    }
+}
+
+// Resolve shared object spreads such as `...extra` from their definition.
+function resolveSpreadObject(bundle, name) {
+    const valueIndex = findAssignmentValueIndex(bundle, name);
+    if (valueIndex === -1 || bundle[valueIndex] !== '{') return null;
+    const text = sliceBalanced(bundle, valueIndex, '{', '}');
+    if (!text || text.includes('...')) return null;
+    try {
+        const value = new Function('return (' + text + ')')();
+        return value && typeof value === 'object' ? value : null;
+    } catch {
+        return null;
+    }
+}
+
+// Run a regex replacement while ignoring matches that sit inside strings, so
+// ability text containing "..." or punctuation is never modified.
+function replaceOutsideStrings(text, regex, replacer) {
+    const stringRanges = [];
+    let quote = '';
+    let start = 0;
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (quote) {
+            if (char === '\\') i++;
+            else if (char === quote) {
+                stringRanges.push([start, i]);
+                quote = '';
+            }
+            continue;
+        }
+        if (char === '"' || char === "'" || char === '`') {
+            quote = char;
+            start = i;
+        }
+    }
+    let output = '';
+    let lastIndex = 0;
+    let match;
+    regex.lastIndex = 0;
+    while ((match = regex.exec(text)) !== null) {
+        if (stringRanges.some(([rangeStart, rangeEnd]) => match.index > rangeStart && match.index < rangeEnd)) continue;
+        output += text.slice(lastIndex, match.index) + replacer(...match);
+        lastIndex = match.index + match[0].length;
+    }
+    return output + text.slice(lastIndex);
+}
+
+function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Season display name comes from the bundle's season catalog instead of a
+// hardcoded list, so newly added seasons are named correctly.
+function findSeasonName(bundle, seasonId) {
+    const pattern = new RegExp('(?:^|[^A-Za-z0-9_$])id:"' + escapeRegExp(seasonId) + '"[^}]{0,320}?name:"([^"]+)"');
+    const match = pattern.exec(bundle);
+    return match ? match[1] : null;
+}
+
+// Artwork files use a per-season prefix (s4_, th_, inf1_, or none for the
+// first season). The prefix is read from that season's mapper function.
+function findSeasonImagePrefix(bundle, mapperName) {
+    if (!mapperName) return null;
+    const definition = new RegExp('(?:^|[^\\w$.])' + escapeRegExp(mapperName) + '=').exec(bundle);
+    if (!definition) return null;
+    const snippet = bundle.slice(definition.index, definition.index + 240);
+    const template = snippet.match(/`([^`$]*)\$\{/);
+    return template ? template[1].replace(/_$/, '') : '';
+}
+
 async function fetchSpriteChecklistSprites(url) {
     const origin = new URL(url).origin;
     const sprites = [];
@@ -350,14 +475,15 @@ async function fetchSpriteChecklistSprites(url) {
     const bundleResponse = await fetch(origin + '/_astro/' + originalFile, { cache: 'no-store' });
     let bundle = '';
     if (bundleResponse.ok) bundle = await bundleResponse.text();
-    if (!bundle.includes('hs=[')) {
+    // If the linked bundle does not contain sprite arrays, fall back to the
+    // wrapper itself. No hardcoded variable names are required.
+    if (!/\[\{id:"/.test(bundle)) {
         const directResponse = await fetch(origin + wrapperMatch[0], { cache: 'no-store' });
         if (directResponse.ok) {
             const directText = await directResponse.text();
-            if (directText.includes('hs=[')) bundle = directText;
+            if (/\[\{id:"/.test(directText)) bundle = directText;
         }
     }
-    // No hardcoded variable-name check; dynamic discovery below handles renames.
 
     // Dynamically resolve theme-list variables in the bundle so updates that
     // rename them don't break parsing.
@@ -379,36 +505,45 @@ async function fetchSpriteChecklistSprites(url) {
         }
     }
 
-    const seasonIdToName = {
+    // Fallbacks only. New seasons get their name and artwork prefix from the
+    // bundle; these keep the earliest seasons working if the catalog changes.
+    const LEGACY_SEASON_NAMES = {
         c7s3: 'Runners',
         c7s4: 'Override',
         th: 'Treasure Hunters',
         inf1: 'Infinite Season 1',
     };
-    const seasonIdToPrefix = {
+    const LEGACY_SEASON_PREFIXES = {
         c7s3: '',
         c7s4: 's4',
         th: 'th',
         inf1: 'inf1',
     };
 
-    const spriteVarMatches = [...bundle.matchAll(/sprites:([a-zA-Z_$][\w$]*)/g)];
+    const spriteVarMatches = [...bundle.matchAll(/sprites:([a-zA-Z_$][\w$]*)(?:\.map\(([a-zA-Z_$][\w$]*)\))?/g)];
     const varToSeasonId = {};
+    const seasonMappers = {};
     for (const m of spriteVarMatches) {
         const varName = m[1];
+        const inlineMapper = m[2];
         const idx = m.index;
         const start = bundle.lastIndexOf('{', idx);
         const end = bundle.indexOf('}', idx);
         const obj = bundle.slice(start, end + 1);
         const sidMatch = obj.match(/seasonId:"([^"]+)"/);
-        if (sidMatch) varToSeasonId[varName] = sidMatch[1];
+        if (sidMatch) {
+            varToSeasonId[varName] = sidMatch[1];
+            if (inlineMapper) seasonMappers[sidMatch[1]] = inlineMapper;
+        }
     }
-    // Map source arrays used in `X=Y.map(...)` to the season of X
-    for (const m of bundle.matchAll(/([a-zA-Z_$][\w$]*)=([a-zA-Z_$][\w$]*)\.map\(/g)) {
+    // Map source arrays used in `X=Y.map(Z)` to the season of X
+    for (const m of bundle.matchAll(/([a-zA-Z_$][\w$]*)=([a-zA-Z_$][\w$]*)\.map\(([a-zA-Z_$][\w$]*)\)/g)) {
         const assigned = m[1];
         const sourceVar = m[2];
+        const mapper = m[3];
         if (varToSeasonId[assigned] && !varToSeasonId[sourceVar]) {
             varToSeasonId[sourceVar] = varToSeasonId[assigned];
+            seasonMappers[varToSeasonId[assigned]] = mapper;
         }
     }
     const arrayVars = [...new Set([...bundle.matchAll(/\b([a-zA-Z_$][\w$]*)=\[{id:"/g)].map(m => m[1]))];
@@ -441,24 +576,37 @@ async function fetchSpriteChecklistSprites(url) {
     for (const varName of arrayVars) {
         const seasonId = varToSeasonId[varName];
         if (!seasonId) continue;
-        const season = seasonIdToName[seasonId] || seasonId;
-        const prefix = Object.prototype.hasOwnProperty.call(seasonIdToPrefix, seasonId) ? seasonIdToPrefix[seasonId] : '';
+        const season = findSeasonName(bundle, seasonId)
+            || LEGACY_SEASON_NAMES[seasonId]
+            || seasonId;
+        const derivedPrefix = findSeasonImagePrefix(bundle, seasonMappers[seasonId]);
+        const prefix = derivedPrefix !== null
+            ? derivedPrefix
+            : (LEGACY_SEASON_PREFIXES[seasonId] ?? '');
 
         const keyIdx = bundle.indexOf(varName + '=[');
         if (keyIdx === -1) continue;
-        const markerIdx = bundle.indexOf('}],', keyIdx);
-        if (markerIdx === -1) continue;
-        const arrTextRaw = bundle.slice(keyIdx + varName.length + 1, markerIdx + 2);
+        const arrStart = keyIdx + varName.length + 1;
+        const arrTextRaw = sliceBalanced(bundle, arrStart, '[', ']');
+        if (!arrTextRaw) continue;
 
-        const cleaned = arrTextRaw
-            .replace(/\.\.\.[A-Za-z_$][\w$]*,?/g, '')
-            .replace(/\b(releasedThemes|themes):([A-Za-z_$][\w$]*)\b/g, (match, prop, varName) => {
-                const val = themeVarMap[varName];
-                if (Array.isArray(val)) {
-                    return prop + ':' + JSON.stringify(val);
-                }
-                return match;
-            });
+        let cleaned = arrTextRaw.replace(
+            /\b(releasedThemes|themes):([A-Za-z_$][\w$]*)\b/g,
+            (match, prop, themeVar) => {
+                const val = themeVarMap[themeVar];
+                return Array.isArray(val) ? prop + ':' + JSON.stringify(val) : match;
+            }
+        );
+        // Spreads may be helper calls (`...makeThemes("Gem")`) or shared
+        // objects (`...extra`). Resolve them rather than assuming names.
+        cleaned = replaceOutsideStrings(cleaned, /\.\.\.([A-Za-z_$][\w$]*)\s*\(([^()]*)\)/g, (match, name, argsText) => {
+            const value = resolveSpreadFunction(bundle, name, argsText);
+            return value ? '...' + JSON.stringify(value) : '';
+        });
+        cleaned = replaceOutsideStrings(cleaned, /\.\.\.([A-Za-z_$][\w$]*)/g, (match, name) => {
+            const value = resolveSpreadObject(bundle, name);
+            return value ? '...' + JSON.stringify(value) : '';
+        });
 
         let entries;
         try {
@@ -776,7 +924,10 @@ function populateSeasonFilter() {
     if (!dom.seasonFilter) return;
     const seasons = getSeasons();
     const preferred = ['Infinite Season 1', 'Treasure Hunters', 'Override', 'Runners'];
-    const ordered = [...preferred.filter(s => seasons.includes(s)), ...seasons.filter(s => !preferred.includes(s))];
+    // Seasons not in the known list are newer, so they go first (newest order
+    // is the reverse of the order they appear in the sprite list).
+    const unknown = seasons.filter(season => !preferred.includes(season)).reverse();
+    const ordered = [...unknown, ...preferred.filter(season => seasons.includes(season))];
     const current = state.filters.season;
     dom.seasonFilter.replaceChildren(
         ...ordered.map(season => {
@@ -2664,7 +2815,20 @@ async function init() {
     syncSpriteListSettingsUI();
 }
 
-ORIGINAL_BASE_SPRITES = Array.isArray(baseSprites) ? baseSprites.slice() : [];
-init().catch(err => {
-    console.error(err);
-});
+function startTracker() {
+    if (typeof baseSprites === 'undefined') {
+        // sprites-data.js may still be loading on a slow connection.
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startTracker, { once: true });
+        } else {
+            setTimeout(startTracker, 50);
+        }
+        return;
+    }
+    ORIGINAL_BASE_SPRITES = Array.isArray(baseSprites) ? baseSprites.slice() : [];
+    init().catch(err => {
+        console.error(err);
+    });
+}
+
+startTracker();

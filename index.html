@@ -14,7 +14,13 @@
 
 
     <script src="js/sprites-data.js" defer=""></script>
-    <script type="module" src="js/app.js?v=7"></script>
+    <script type="module">
+        // Load the app with a cache-busting query so new deploys are picked
+        // up without editing a version number by hand.
+        const appUrl = new URL('js/app.js', location.href);
+        appUrl.searchParams.set('v', Math.floor(Date.now() / 60000));
+        import(appUrl.href).catch(err => console.error(err));
+    </script>
 	
 	<meta property="og:title" content="Alex's Tracker">
 	<meta property="og:description" content="Track, manage, and share your Fortnite Sprites collection progress.">
