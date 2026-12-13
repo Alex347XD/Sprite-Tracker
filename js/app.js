@@ -648,8 +648,9 @@ async function fetchSpriteChecklistSprites(url) {
     if (sprites.length < 200) {
         throw new Error('Incomplete sprite list (' + sprites.length + '): ' + (warnings.join('; ') || 'missing seasons'));
     }
+    const secretSpritePrefixes = ['sweetdreams_', 'zee_', 'fin_'];
     for (const s of sprites) {
-        if (s.id.startsWith('sweetdreams_') || s.id.startsWith('zee_')) {
+        if (secretSpritePrefixes.some(prefix => s.id.startsWith(prefix))) {
             s.secret = true;
         }
     }

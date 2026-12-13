@@ -4415,7 +4415,7 @@ let baseSprites = [
         "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "secret": false,
+        "secret": true,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_fin_basic.webp"
     },
@@ -4428,7 +4428,7 @@ let baseSprites = [
         "season": "Infinite Season 1",
         "code": false,
         "cheatCodeExempt": false,
-        "secret": false,
+        "secret": true,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_fin_infinite.webp"
     },
