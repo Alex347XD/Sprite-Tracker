@@ -909,7 +909,13 @@ function getFamilyKeys(sprites = getReleasedSprites()) {
         const key = getFamilyKey(sprite);
         if (!keys.includes(key)) keys.push(key);
     }
-    return keys;
+    // Keep trade lists and exports in the same family order as the grid.
+    const familyOrder = getFamilyOrderMap();
+    return keys.sort((a, b) => {
+        const orderA = familyOrder.has(a) ? familyOrder.get(a) : Infinity;
+        const orderB = familyOrder.has(b) ? familyOrder.get(b) : Infinity;
+        return orderA - orderB;
+    });
 }
 
 const EXTRA_VALID_SPRITE_IDS = new Set([
@@ -1151,27 +1157,23 @@ function getFamilyOrderMap() {
     if (map.has('minimiku') && map.has('snail')) {
         map.set('snail', map.get('minimiku') + 1);
     }
-    const inf1Order = {
-        fin: 0,
-        nox: 1,
-        specks: 2,
-        stitchup: 3,
-        fixem: 4,
-        burdie: 5,
-        maddival: 6,
-        durrry: 7,
-        cammo: 8,
-        dirk: 9,
-    };
-    for (const [family, idx] of Object.entries(inf1Order)) {
-        map.set(family, idx);
-    }
+    // Infinite Season 1 families are ordered by hand. They keep their place
+    // inside the Infinite block (fractional steps) instead of jumping to the
+    // front of the whole list.
+    const inf1Order = ['fin', 'nox', 'specks', 'stitchup', 'fixem', 'burdie', 'maddival', 'durrry', 'cammo', 'dirk'];
+    const inf1Start = baseSprites.findIndex(sprite => sprite.season === 'Infinite Season 1');
+    const inf1BlockStart = inf1Start === -1 ? map.size : inf1Start;
+    inf1Order.forEach((family, idx) => {
+        map.set(family, inf1BlockStart + idx / 100);
+    });
     return map;
 }
 
 function sortSprites(items, method) {
     const sorted = [...items];
-    const seasonOrder = ['Runners', 'Override', 'Treasure Hunters'];
+    // Season order follows the sprite list itself, so new seasons land in the
+    // right block automatically.
+    const seasonOrder = getSeasons();
     const familyOrder = getFamilyOrderMap();
 
     if (method === 'theme') {
