@@ -343,6 +343,33 @@ function sliceBalanced(text, start, open, close) {
     return null;
 }
 
+// Read one expression starting at `start`, stopping at a top-level comma,
+// semicolon, or the closing bracket of the surrounding literal. Used to grab
+// whole helper expressions such as `a=>({ ... })` or `(...a)=>{ ... }`.
+function sliceExpression(text, start) {
+    let depth = 0;
+    let quote = '';
+    for (let i = start; i < text.length; i++) {
+        const char = text[i];
+        if (quote) {
+            if (char === '\\') i++;
+            else if (char === quote) quote = '';
+            continue;
+        }
+        if (char === '"' || char === "'" || char === '`') {
+            quote = char;
+        } else if (char === '{' || char === '(' || char === '[') {
+            depth++;
+        } else if (char === '}' || char === ')' || char === ']') {
+            if (depth === 0) return text.slice(start, i);
+            depth--;
+        } else if (depth === 0 && (char === ',' || char === ';')) {
+            return text.slice(start, i);
+        }
+    }
+    return text.slice(start);
+}
+
 function findAssignmentValueIndex(bundle, name) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const match = new RegExp('(?:^|[^\\w$.])' + escaped + '=').exec(bundle);
@@ -354,19 +381,14 @@ function findAssignmentValueIndex(bundle, name) {
 // instead of being hardcoded.
 function resolveSpreadFunction(bundle, name, argsText) {
     const valueIndex = findAssignmentValueIndex(bundle, name);
-    if (valueIndex === -1 || bundle[valueIndex] !== '(') return null;
-    const params = sliceBalanced(bundle, valueIndex, '(', ')');
-    if (!params) return null;
-    let cursor = valueIndex + params.length;
-    while (/\s/.test(bundle[cursor] || '')) cursor++;
-    if (bundle.slice(cursor, cursor + 2) !== '=>') return null;
-    cursor += 2;
-    while (/\s/.test(bundle[cursor] || '')) cursor++;
-    if (bundle[cursor] !== '{') return null;
-    const body = sliceBalanced(bundle, cursor, '{', '}');
-    if (!body) return null;
+    if (valueIndex === -1) return null;
+    // The helper can be an arrow with a block body, an arrow returning a
+    // parenthesized object (`a=>({ ... })`), or a function expression.
+    const expression = sliceExpression(bundle, valueIndex);
+    if (!expression) return null;
     try {
-        const helper = new Function('return (' + params + '=>' + body + ')')();
+        const helper = new Function('return (' + expression + ')')();
+        if (typeof helper !== 'function') return null;
         const args = new Function('return [' + argsText + ']')();
         const value = helper(...args);
         return value && typeof value === 'object' ? value : null;
@@ -607,6 +629,15 @@ async function fetchSpriteChecklistSprites(url) {
             const value = resolveSpreadObject(bundle, name);
             return value ? '...' + JSON.stringify(value) : '';
         });
+        // Some text fields (e.g. ability for returning sprites) are helper
+        // calls that read other bundle variables. The tracker only needs
+        // id/name/rarity/released/themes, so neutralize leftover calls
+        // instead of letting them break parsing of the whole array.
+        for (let pass = 0; pass < 3; pass++) {
+            const before = cleaned;
+            cleaned = replaceOutsideStrings(cleaned, /([A-Za-z_$][\w$]*)\s*\(([^()]*)\)/g, () => 'null');
+            if (cleaned === before) break;
+        }
 
         let entries;
         try {
