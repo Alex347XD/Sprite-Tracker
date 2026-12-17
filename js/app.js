@@ -1160,7 +1160,7 @@ function getFamilyOrderMap() {
     // Infinite Season 1 families are ordered by hand. They keep their place
     // inside the Infinite block (fractional steps) instead of jumping to the
     // front of the whole list.
-    const inf1Order = ['fin', 'nox', 'specks', 'stitchup', 'fixem', 'burdie', 'maddival', 'durrry', 'cammo', 'dirk'];
+    const inf1Order = ['nox', 'specks', 'stitchup', 'fixem', 'burdie', 'maddival', 'durrry', 'cammo', 'dirk', 'fin'];
     const inf1Start = baseSprites.findIndex(sprite => sprite.season === 'Infinite Season 1');
     const inf1BlockStart = inf1Start === -1 ? map.size : inf1Start;
     inf1Order.forEach((family, idx) => {
