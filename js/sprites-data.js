@@ -4433,6 +4433,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_fin_infinite.webp"
     },
     {
+        "id": "fin_frozen",
+        "name": "Fin",
+        "theme": "Frozen",
+        "rarity": "Mythic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": true,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fin_frozen.webp"
+    },
+    {
         "id": "nox_basic",
         "name": "Nox",
         "theme": "Basic",
@@ -4457,6 +4470,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_nox_infinite.webp"
+    },
+    {
+        "id": "nox_frozen",
+        "name": "Nox",
+        "theme": "Frozen",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_nox_frozen.webp"
     },
     {
         "id": "nox_event",
@@ -4498,6 +4524,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_stitchup_infinite.webp"
     },
     {
+        "id": "stitchup_frozen",
+        "name": "Stitchup",
+        "theme": "Frozen",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_stitchup_frozen.webp"
+    },
+    {
         "id": "fixem_basic",
         "name": "Fixem",
         "theme": "Basic",
@@ -4522,6 +4561,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_fixem_infinite.webp"
+    },
+    {
+        "id": "fixem_frozen",
+        "name": "Fixem",
+        "theme": "Frozen",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_fixem_frozen.webp"
     },
     {
         "id": "dirk_basic",
@@ -4550,6 +4602,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_dirk_infinite.webp"
     },
     {
+        "id": "dirk_frozen",
+        "name": "Dirk",
+        "theme": "Frozen",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_dirk_frozen.webp"
+    },
+    {
         "id": "maddival_basic",
         "name": "Maddival",
         "theme": "Basic",
@@ -4574,6 +4639,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_maddival_infinite.webp"
+    },
+    {
+        "id": "maddival_frozen",
+        "name": "Maddival",
+        "theme": "Frozen",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_maddival_frozen.webp"
     },
     {
         "id": "specks_basic",
@@ -4602,6 +4680,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_specks_infinite.webp"
     },
     {
+        "id": "specks_frozen",
+        "name": "Specks",
+        "theme": "Frozen",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_specks_frozen.webp"
+    },
+    {
         "id": "burdie_basic",
         "name": "Burdie",
         "theme": "Basic",
@@ -4626,6 +4717,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_burdie_infinite.webp"
+    },
+    {
+        "id": "burdie_frozen",
+        "name": "Burdie",
+        "theme": "Frozen",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_burdie_frozen.webp"
     },
     {
         "id": "durrry_basic",
@@ -4654,6 +4758,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_durrry_infinite.webp"
     },
     {
+        "id": "durrry_frozen",
+        "name": "Durrry",
+        "theme": "Frozen",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_durrry_frozen.webp"
+    },
+    {
         "id": "cammo_basic",
         "name": "Cammo",
         "theme": "Basic",
@@ -4678,6 +4795,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_cammo_infinite.webp"
+    },
+    {
+        "id": "cammo_frozen",
+        "name": "Cammo",
+        "theme": "Frozen",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_cammo_frozen.webp"
     },
     {
         "id": "pepp_basic",
@@ -4706,6 +4836,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_pepp_infinite.webp"
     },
     {
+        "id": "pepp_frozen",
+        "name": "Pepp",
+        "theme": "Frozen",
+        "rarity": "Rare",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_pepp_frozen.webp"
+    },
+    {
         "id": "chiri_basic",
         "name": "Chiri",
         "theme": "Basic",
@@ -4730,6 +4873,19 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_chiri_infinite.webp"
+    },
+    {
+        "id": "chiri_frozen",
+        "name": "Chiri",
+        "theme": "Frozen",
+        "rarity": "Epic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_chiri_frozen.webp"
     },
     {
         "id": "snowbud_basic",
@@ -4758,6 +4914,19 @@ let baseSprites = [
         "image": "https://spritechecklist.org/sprites/inf1_snowbud_infinite.webp"
     },
     {
+        "id": "snowbud_frozen",
+        "name": "Snowbud",
+        "theme": "Frozen",
+        "rarity": "Legendary",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_snowbud_frozen.webp"
+    },
+    {
         "id": "glitch_basic",
         "name": "Glitch",
         "theme": "Basic",
@@ -4782,5 +4951,18 @@ let baseSprites = [
         "secret": false,
         "event": false,
         "image": "https://spritechecklist.org/sprites/inf1_glitch_infinite.webp"
+    },
+    {
+        "id": "glitch_frozen",
+        "name": "Glitch",
+        "theme": "Frozen",
+        "rarity": "Mythic",
+        "unreleased": false,
+        "season": "Infinite Season 1",
+        "code": false,
+        "cheatCodeExempt": false,
+        "secret": false,
+        "event": false,
+        "image": "https://spritechecklist.org/sprites/inf1_glitch_frozen.webp"
     }
 ];

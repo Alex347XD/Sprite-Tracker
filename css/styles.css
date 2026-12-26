@@ -963,6 +963,7 @@ a { color: var(--mastered); }
 .theme-Tricktreat { --theme-color: #e8740c; }
 .theme-Fortune { --theme-color: #b91c1c; }
 .theme-Cursed { --theme-color: #77574D; }
+.theme-Frozen { --theme-color: #1d5b70; }
 .theme-Infinite { --theme-color: #7dd3fc; }
 .theme-Event,
 .card.event {

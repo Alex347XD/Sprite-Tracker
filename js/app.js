@@ -26,7 +26,7 @@ const SPRITE_LIST_UPDATED_KEY = 'fn_sprite_list_updated';
 const SPRITE_LIST_API_KEY_KEY = 'fn_sprite_list_api_key';
 let spriteListInitialized = false;
 
-const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'Event', 'Infinite'];
+const THEME_ORDER = ['Basic', 'Secret', 'Gold', 'Candy', 'Galaxy', 'Gem', 'Holofoil', 'Cube', 'Rift', 'Quack', 'Cheat', 'Hacker', 'Bounty', 'Reaper', 'Tricktreat', 'Fortune', 'Cursed', 'Unvaulted', 'Frozen', 'Event', 'Infinite'];
 const RARITY_ORDER = ['Rare', 'Epic', 'Legendary', 'Mythic'];
 const STATUS_FILTERS = ['all', 'owned', 'missing'];
 const SORT_METHODS = ['theme', 'sprite', 'name', 'rarity'];
@@ -568,7 +568,8 @@ async function fetchSpriteChecklistSprites(url) {
             seasonMappers[varToSeasonId[assigned]] = mapper;
         }
     }
-    const arrayVars = [...new Set([...bundle.matchAll(/\b([a-zA-Z_$][\w$]*)=\[{id:"/g)].map(m => m[1]))];
+    // Variable names can start with `$` or `_`, so no \b word boundary here.
+    const arrayVars = [...new Set([...bundle.matchAll(/(?:^|[^A-Za-z0-9_$])([A-Za-z_$][\w$]*)=\[\{id:"/g)].map(m => m[1]))];
 
     const themeMap = {
         Basic: 'Basic', Gold: 'Gold', Candy: 'Candy', Galaxy: 'Galaxy', Gem: 'Gem',
@@ -613,7 +614,7 @@ async function fetchSpriteChecklistSprites(url) {
         if (!arrTextRaw) continue;
 
         let cleaned = arrTextRaw.replace(
-            /\b(releasedThemes|themes):([A-Za-z_$][\w$]*)\b/g,
+            /\b(releasedThemes|themes):([A-Za-z_$][\w$]*)(?![A-Za-z0-9_$])/g,
             (match, prop, themeVar) => {
                 const val = themeVarMap[themeVar];
                 return Array.isArray(val) ? prop + ':' + JSON.stringify(val) : match;
@@ -1584,6 +1585,7 @@ function getThemeLabelColor(theme) {
         Tricktreat: '#e8740c',
 		Fortune: '#b91c1c',
         Cursed: '#77574D',
+        Frozen: '#1d5b70',
         Event: '#a855f7',
         Infinite: '#7dd3fc',
     };
